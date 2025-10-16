@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Toilets - Премиальные туалеты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ffcc00;
+            --secondary: #1a2a6c;
+            --accent: #b21f1f;
+            --light: #ffffff;
+            --dark: #333333;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary), var(--accent), #fdbb2d);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            animation: spin 10s linear infinite;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #ffd633;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .pricing {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 50px;
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .price-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-card ul li:before {
+            content: '✓';
+            color: #4CAF50;
+            margin-right: 10px;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+        }
+
+        .toilet-animation {
+            height: 300px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .toilet {
+            width: 120px;
+            height: 180px;
+            background: #fff;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            animation: toiletFloat 3s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        .toilet:before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            bottom: -30px;
+            left: 20px;
+        }
+
+        .toilet:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 5px 5px 0 0;
+            top: 10px;
+            left: 40px;
+        }
+
+        .coin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: -50px;
+            animation: coinDrop 4s infinite;
+            box-shadow: 0 0 10px var(--primary);
+            z-index: 3;
+        }
+
+        .door {
+            position: absolute;
+            width: 100px;
+            height: 180px;
+            background: #8B4513;
+            right: 100px;
+            border-radius: 5px;
+            transform-origin: left;
+            animation: doorOpen 6s infinite;
+            z-index: 1;
+        }
+
+        .door-handle {
+            position: absolute;
+            width: 10px;
+            height: 5px;
+            background: var(--primary);
+            right: 10px;
+            top: 50%;
+            border-radius: 5px;
+        }
+
+        .bubbles {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bubble {
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: bubbleRise 5s infinite ease-in;
+        }
+
+        .bubble:nth-child(2) {
+            width: 15px;
+            height: 15px;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 25px;
+            height: 25px;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 10px;
+            height: 10px;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 18px;
+            height: 18px;
+            animation-delay: 4s;
+        }
+
+        .location {
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .location h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .map-container {
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1571494146906-86de15d3817b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            transition: transform 0.5s;
+        }
+
+        .map:hover {
+            transform: scale(1.05);
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            top: 40%;
+            left: 30%;
+            animation: pinPulse 2s infinite;
+            cursor: pointer;
+        }
+
+        .map-pin:after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--light);
+            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+        }
+
+        .map-pin:nth-child(2) {
+            top: 60%;
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+
+        .map-pin:nth-child(3) {
+            top: 30%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .pin-info {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .map-pin:hover + .pin-info {
+            opacity: 1;
+        }
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-content {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: modalAppear 0.5s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .payment-content h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .payment-details {
+            display: flex;
+            gap: 15px;
+        }
+
+        .payment-details .form-group {
+            flex: 1;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .success-animation {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-animation i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            animation: successScale 0.5s ease-out;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes toiletFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes coinDrop {
+            0% { 
+                top: -50px;
+                opacity: 1;
+            }
+            20% {
+                top: 100px;
+                opacity: 1;
+            }
+            21% {
+                opacity: 0;
+            }
+            100% {
+                top: 100px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes doorOpen {
+            0%, 70% { transform: rotateY(0); }
+            75%, 95% { transform: rotateY(-80deg); }
+            100% { transform: rotateY(0); }
+        }
+
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-300px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pinPulse {
+            0% {
+                transform: rotate(-45deg) scale(1);
+                box-shadow: 0 0 0 0 rgba(178, 31, 31, 0.7);
+            }
+            70% {
+                transform: rotate(-45deg) scale(1.1);
+                box-shadow: 0 0 0 10px rgba(178, 31, 31, 0);
+            }
+            100% {
+                transform: rotate(-45deg) scale(1);
+                box-shadow: 0 0 0 0 rgba(178, 31, 31, 0);
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes successScale {
+            0% {
+                transform: scale(0);
+            }
+            70% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .payment-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-toilet"></i>
+                Luxury Toilets
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Преимущества</a></li>
+                    <li><a href="#pricing">Цены</a></li>
+                    <li><a href="#location">Расположение</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Премиальные платные туалеты</h1>
+            <p>Испытайте новый уровень комфорта и чистоты в наших туалетных комнатах премиум-класса. Оснащены современными технологиями и обеспечивают максимальный уровень гигиены.</p>
+            <a href="#pricing" class="btn">Узнать цены</a>
+        </section>
+
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-spray-can"></i>
+                </div>
+                <h3>Автоматическая дезинфекция</h3>
+                <p>После каждого использования кабина автоматически очищается и дезинфицируется ультрафиолетом.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <h3>Подогрев сидений</h3>
+                <p>Комфортная температура в любое время года. Сиденья с подогревом для вашего удобства.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Фоновая музыка</h3>
+                <p>Расслабляющая музыка создает приятную атмосферу и обеспечивает конфиденциальность.</p>
+            </div>
+        </section>
+
+        <section class="toilet-animation">
+            <div class="coin"></div>
+            <div class="toilet"></div>
+            <div class="door">
+                <div class="door-handle"></div>
+            </div>
+            <div class="bubbles">
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+            </div>
+        </section>
+
+        <section class="pricing" id="pricing">
+            <h2>Наши тарифы</h2>
+            <div class="price-cards">
+                <div class="price-card">
+                    <h3>Стандарт</h3>
+                    <div class="price">50 ₽</div>
+                    <ul>
+                        <li>Базовая чистота</li>
+                        <li>Туалетная бумага</li>
+                        <li>Мыло и сушилка</li>
+                        <li>15 минут</li>
+                    </ul>
+                    <button class="btn buy-btn" data-plan="Стандарт" data-price="50">Оплатить</button>
+                </div>
+                <div class="price-card">
+                    <div class="popular-tag">Популярный</div>
+                    <h3>Комфорт</h3>
+                    <div class="price">100 ₽</div>
+                    <ul>
+                        <li>Повышенная чистота</li>
+                        <li>Ароматизированная бумага</li>
+                        <li>Жидкое мыло премиум</li>
+                        <li>Теплые полотенца</li>
+                        <li>30 минут</li>
+                    </ul>
+                    <button class="btn buy-btn" data-plan="Комфорт" data-price="100">Оплатить</button>
+                </div>
+                <div class="price-card">
+                    <h3>Люкс</h3>
+                    <div class="price">200 ₽</div>
+                    <ul>
+                        <li>Максимальная чистота</li>
+                        <li>Биде функция</li>
+                        <li>Подогрев сиденья</li>
+                        <li>Фен и косметика</li>
+                        <li>Неограниченное время</li>
+                    </ul>
+                    <button class="btn buy-btn" data-plan="Люкс" data-price="200">Оплатить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="location" id="location">
+            <h2>Наши расположения</h2>
+            <div class="map-container">
+                <div class="map"></div>
+                <div class="map-pin"></div>
+                <div class="pin-info">ТЦ "Галерея", ул. Центральная, 15</div>
+                <div class="map-pin"></div>
+                <div class="pin-info">ЖК "Престиж", пр. Победы, 42</div>
+                <div class="map-pin"></div>
+                <div class="pin-info">Бизнес-центр "Высота", ул. Деловая, 7</div>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <p>© 2023 Luxury Toilets. Все права защищены.</p>
+            <p>Телефон: +7 (999) 123-45-67 | Email: info@luxurytoilets.ru</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно оплаты -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <button class="close-modal">&times;</button>
+            <div id="paymentForm">
+                <h2>Оплата тарифа: <span id="selectedPlan">Комфорт</span></h2>
+                <p class="price">Сумма к оплате: <span id="selectedPrice">100</span> ₽</p>
+                <form class="payment-form">
+                    <div class="form-group">
+                        <label for="cardNumber">Номер карты</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="payment-details">
+                        <div class="form-group">
+                            <label for="expiryDate">Срок действия</label>
+                            <input type="text" id="expiryDate" placeholder="ММ/ГГ" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardholder">Имя владельца карты</label>
+                        <input type="text" id="cardholder" placeholder="IVAN IVANOV">
+                    </div>
+                    <button type="button" class="btn" id="payButton">Оплатить</button>
+                </form>
+            </div>
+            <div class="success-animation" id="successAnimation">
+                <i class="fas fa-check-circle"></i>
+                <h2>Оплата прошла успешно!</h2>
+                <p>Доступ к туалету активирован на 30 минут</p>
+                <p>Код доступа: <strong>4582</strong></p>
+                <button class="btn" id="closeSuccess">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления элементов при скролле
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.feature-card, .price-card, .location');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s, transform 0.8s';
+                observer.observe(el);
+            });
+
+            // Эмуляция покупки
+            const buyButtons = document.querySelectorAll('.buy-btn');
+            const paymentModal = document.getElementById('paymentModal');
+            const closeModal = document.querySelector('.close-modal');
+            const selectedPlan = document.getElementById('selectedPlan');
+            const selectedPrice = document.getElementById('selectedPrice');
+            const payButton = document.getElementById('payButton');
+            const paymentForm = document.getElementById('paymentForm');
+            const successAnimation = document.getElementById('successAnimation');
+            const closeSuccess = document.getElementById('closeSuccess');
+
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plan = this.getAttribute('data-plan');
+                    const price = this.getAttribute('data-price');
+                    
+                    selectedPlan.textContent = plan;
+                    selectedPrice.textContent = price;
+                    
+                    paymentModal.style.display = 'flex';
+                });
+            });
+
+            closeModal.addEventListener('click', function() {
+                paymentModal.style.display = 'none';
+                resetPaymentForm();
+            });
+
+            payButton.addEventListener('click', function() {
+                // Простая валидация формы
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardholder = document.getElementById('cardholder').value;
+                
+                if (cardNumber && expiryDate && cvv && cardholder) {
+                    // Показываем анимацию успеха
+                    paymentForm.style.display = 'none';
+                    successAnimation.style.display = 'block';
+                } else {
+                    alert('Пожалуйста, заполните все поля формы');
+                }
+            });
+
+            closeSuccess.addEventListener('click', function() {
+                paymentModal.style.display = 'none';
+                resetPaymentForm();
+            });
+
+            function resetPaymentForm() {
+                paymentForm.style.display = 'block';
+                successAnimation.style.display = 'none';
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('expiryDate').value = '';
+                document.getElementById('cvv').value = '';
+                document.getElementById('cardholder').value = '';
+            }
+
+            // Форматирование номера карты
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let matches = value.match(/\d{4,16}/g);
+                let match = matches && matches[0] || '';
+                let parts = [];
+                
+                for (let i = 0; i < match.length; i += 4) {
+                    parts.push(match.substring(i, i + 4));
+                }
+                
+                if (parts.length) {
+                    e.target.value = parts.join(' ');
+                } else {
+                    e.target.value = value;
+                }
+            });
+
+            // Форматирование срока действия
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+            });
+
+            // Только цифры для CVV
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        });
+    </script>
+</body>
+</html>
